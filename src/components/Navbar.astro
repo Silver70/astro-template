@@ -1,0 +1,164 @@
+---
+
+---
+
+<nav class="fixed top-0 left-0 right-0 bg-transparent z-50">
+  <div class="max-w-7xl mx-auto px-8 flex justify-between items-center py-6">
+    <a href="#home" class="text-2xl font-bold text-gray-800">Logo</a>
+
+    <!-- Hamburger Button -->
+    <button
+      id="hamburger"
+      class="md:hidden text-black focus:outline-none z-50"
+      aria-label="Toggle menu"
+    >
+      <svg
+        class="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          id="hamburger-icon"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M4 6h16M4 12h16M4 18h16"></path>
+        <path
+          id="close-icon"
+          class="hidden"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+
+    <!-- Desktop Menu -->
+    <ul class="hidden md:flex list-none gap-10 m-0 p-0 items-center">
+      <li>
+        <a
+          href="#home"
+          class="text-black font-medium hover:opacity-70 transition-opacity duration-300"
+          >Home</a
+        >
+      </li>
+      <li>
+        <a
+          href="#store"
+          class="text-black font-medium hover:opacity-70 transition-opacity duration-300"
+          >Store
+        </a>
+      </li>
+      <li>
+        <a
+          href="#features"
+          class="text-black font-medium hover:opacity-70 transition-opacity duration-300"
+          >Features</a
+        >
+      </li>
+      <li>
+        <a
+          href="#contact"
+          class="text-black font-medium hover:opacity-70 transition-opacity duration-300"
+          >Contact</a
+        >
+      </li>
+      <li>
+        <a
+          href="#buy-now"
+          class="text-black font-medium px-6 py-2.5 border-2 border-black rounded-full hover:bg-black hover:text-white transition-all duration-300"
+        >
+          Buy Now
+        </a>
+      </li>
+    </ul>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 bg-black bg-opacity-95 md:hidden transform translate-x-full transition-transform duration-300 ease-in-out"
+    >
+      <ul
+        class="flex flex-col items-center justify-center h-full gap-8 list-none m-0 p-0"
+      >
+        <li>
+          <a
+            href="#home"
+            class="mobile-link text-white text-2xl font-medium hover:opacity-70 transition-opacity duration-300"
+            >Home</a
+          >
+        </li>
+        <li>
+          <a
+            href="#store"
+            class="mobile-link text-white text-2xl font-medium hover:opacity-70 transition-opacity duration-300"
+            >Store
+          </a>
+        </li>
+        <li>
+          <a
+            href="#features"
+            class="mobile-link text-white text-2xl font-medium hover:opacity-70 transition-opacity duration-300"
+            >Features</a
+          >
+        </li>
+        <li>
+          <a
+            href="#contact"
+            class="mobile-link text-white text-2xl font-medium hover:opacity-70 transition-opacity duration-300"
+            >Contact</a
+          >
+        </li>
+        <li>
+          <a
+            href="#buy-now"
+            class="mobile-link text-white text-2xl font-medium px-8 py-3 border-2 border-white rounded-full hover:bg-white hover:text-black transition-all duration-300"
+          >
+            Buy Now
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const hamburger = document.getElementById("hamburger");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const hamburgerIcon = document.getElementById("hamburger-icon");
+  const closeIcon = document.getElementById("close-icon");
+  const mobileLinks = document.querySelectorAll(".mobile-link");
+
+  hamburger?.addEventListener("click", () => {
+    const isOpen = mobileMenu?.classList.contains("translate-x-0");
+
+    if (isOpen) {
+      mobileMenu?.classList.remove("translate-x-0");
+      mobileMenu?.classList.add("translate-x-full");
+      hamburgerIcon?.classList.remove("hidden");
+      closeIcon?.classList.add("hidden");
+      hamburger?.classList.remove("text-white");
+      hamburger?.classList.add("text-black");
+    } else {
+      mobileMenu?.classList.remove("translate-x-full");
+      mobileMenu?.classList.add("translate-x-0");
+      hamburgerIcon?.classList.add("hidden");
+      closeIcon?.classList.remove("hidden");
+      hamburger?.classList.remove("text-black");
+      hamburger?.classList.add("text-white");
+    }
+  });
+
+  // Close menu when clicking on a link
+  mobileLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileMenu?.classList.remove("translate-x-0");
+      mobileMenu?.classList.add("translate-x-full");
+      hamburgerIcon?.classList.remove("hidden");
+      closeIcon?.classList.add("hidden");
+      hamburger?.classList.remove("text-white");
+      hamburger?.classList.add("text-black");
+    });
+  });
+</script>

@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+.heading-text {
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+
+  font-size: clamp(2.5rem, 6vw, 5rem); /* roughly 40px → 80px */
+}
+
+.section-heading {
+  @apply font-semibold tracking-tight leading-[1.05]
+         text-2xl md:text-4xl xl:text-5xl;
+}
+
+.paragraph {
+  @apply text-base md:text-lg leading-relaxed text-gray-700;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center
+         font-medium tracking-tight
+         rounded-xl transition-all duration-200
+         px-5 py-3 md:px-6 md:py-3.5
+         text-base md:text-lg
+         bg-black text-white hover:bg-neutral-800 active:bg-neutral-900;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center
+         font-medium tracking-tight
+         rounded-xl transition-all duration-200
+         px-5 py-3 md:px-6 md:py-3.5
+         text-base md:text-lg
+         border border-neutral-300 text-black bg-white
+         hover:bg-neutral-100 active:bg-neutral-200;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center
+         font-medium tracking-tight
+         text-base md:text-lg
+         text-black hover:text-neutral-700 active:text-neutral-900;
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent
+         bg-linear-to-r from-[#4f7cff] via-[#8a7dff] to-[#c46fff];
+}
+
+.aurora-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r;
+
+  /* Aurora gradient colors */
+  background-image: linear-gradient(
+    90deg,
+    #4c7eff,
+    #8f6fff,
+    #ff6fd1,
+    #6fffd5,
+    #4c7eff
+  );
+
+  background-size: 300% 300%;
+  animation: aurora 6s ease-in-out infinite;
+}
+
+@keyframes aurora {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@scroll-timeline scroll-reveal {
+  source: auto;
+  scroll-offsets: start 85%, end 25%;
+}
+
+.sa {
+  animation-timeline: scroll-reveal;
+  animation-fill-mode: both;
+  animation-duration: 1s;
+  will-change: opacity, transform;
+}
+
+.sa-fade {
+  animation-name: saFade;
+}
+@keyframes saFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sa-fade-up {
+  animation-name: saFadeUp;
+}
+@keyframes saFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sa-fade-down {
+  animation-name: saFadeDown;
+}
+@keyframes saFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sa-slide-left {
+  animation-name: saSlideLeft;
+}
+@keyframes saSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.sa-slide-right {
+  animation-name: saSlideRight;
+}
+@keyframes saSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.sa-zoom {
+  animation-name: saZoom;
+}
+@keyframes saZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sa-rotate {
+  animation-name: saRotate;
+}
+@keyframes saRotate {
+  from {
+    opacity: 0;
+    transform: rotate(-6deg) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.sa-delay-100 {
+  animation-delay: 100ms;
+}
+.sa-delay-200 {
+  animation-delay: 200ms;
+}
+.sa-delay-300 {
+  animation-delay: 300ms;
+}
+.sa-delay-500 {
+  animation-delay: 500ms;
+}
+.sa-delay-700 {
+  animation-delay: 700ms;
+}
+.sa-delay-1000 {
+  animation-delay: 1000ms;
+}

@@ -1,0 +1,27 @@
+---
+import Container from "../components/Layouts/Container.astro";
+import HStack from "../components/Layouts/HStack.astro";
+import VStack from "../components/Layouts/VStack.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout>
+  <main class="mt-40">
+    <Container>
+      <VStack align="center" gap={10}>
+        <h1 class="heading-text text-center">The Future of Commerce</h1>
+        <h2 class="section-heading text-center">
+          Power Through <span class="aurora-text">Everything</span>
+        </h2>
+        <p class="paragraph text-center italic gradient-text">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam,
+          quod.
+        </p>
+        <HStack gap={3}>
+          <button class="btn">Get Started</button>
+          <button class="btn-secondary">Learn More</button>
+        </HStack>
+      </VStack>
+    </Container>
+  </main>
+</Layout>
